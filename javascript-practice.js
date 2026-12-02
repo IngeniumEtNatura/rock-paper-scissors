@@ -11,7 +11,6 @@ function getComputerChoice(min, max) {
         return "scissors"
     }
 }
-const x = getComputerChoice();
 
 console.log(x, result);
 
@@ -19,7 +18,6 @@ function getHumanChoice() {
     return prompt("Please enter Rock, Paper, or Scissors.").toLowerCase();
 }
 
-const y = getHumanChoice();
 console.log(y)
 
 let humanScore = 0;
@@ -47,4 +45,12 @@ function playRound(x, y) {
 }
 playRound(x, y)
 
-function playGame(playRound())
+function playGame(num) {
+    const x = getComputerChoice();
+    const y = getHumanChoice();
+    playRound(x, y);
+    if (num > 1) {
+        playGame(num - 1);
+    }
+}
+playGame(5)
