@@ -11,10 +11,9 @@ function getComputerChoice(min, max) {
         return "scissors"
     }
 }
-
-function getHumanChoice() {
-    return prompt("Please enter Rock, Paper, or Scissors.").toLowerCase();
-}
+const rock = document.querySelector("#rock");
+const paper = document.querySelector("#paper");
+const scissors = document.querySelector("#scisors")
 
 let humanScore = 0;
 let computerScore = 0;
@@ -50,7 +49,7 @@ function playGame(num) {
         playGame(num - 1);
     }
 }
-playGame(5);
+
 
 function gameScore(humanScore, computerScore, tieScore) {
     if (humanScore > computerScore) {
