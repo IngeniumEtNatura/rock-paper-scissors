@@ -6,16 +6,15 @@ const scissors = document.querySelector("#scisors")
 const roundResult = document.querySelector("#roundResult");
 const score = document.querySelector("#score");
 const endPrompt = document.querySelector("#endPrompt");
+const buttons = document.querySelectorAll("button");
 
 // Game State
 let humanScore = 0;
 let computerScore = 0;
 
 // Game Functions
-function getComputerChoice(min, max) {
-    const minCeiled = Math.ceil(1);
-    const maxFloored = Math.floor(9);
-    let number = Math.floor(Math.random() * (maxFloored - minCeiled + 1) + minCeiled);
+function getComputerChoice() {
+    const number = Math.floor(Math.random() * 9) + 1;
     
     if (number <= 3) {
         return "rock";
@@ -53,8 +52,12 @@ function checkWinner() {
         endPrompt.textContent = "Congrats on winning the game!";
     } else if (computerScore === 5) {
         endPrompt.textContent = "Looks like the computer won. Better luck next time!";
+    } if (humanScore === 5 || computerScore === 5) {
+        buttons.forEach (button => {
+            button.disabled = true;
+        });
     }
-};
+};  
 
 // Event Listeners
 rock.addEventListener("click", () => {
